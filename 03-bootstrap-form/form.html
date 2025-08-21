@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bootstrap Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous" />
+  </head>
+  <body>
+    <form class="bg-primary-subtle p-4 rounded shadow m-2 mx-auto my-sm-5 needs-validation" novalidate style="max-width: 500px">
+      <div class="mb-3">
+        <div class="row g-2">
+          <div class="col-12 col-sm-6">
+            <div class="input-group-text mb-sm-1">First name</div>
+            <div class="input-group-text d-none d-sm-block text-sm-start">Last name</div>
+            <input type="text" name="firstName" id="firstName1" class="form-control d-sm-none" />
+          </div>
+          <div class="col-12 col-sm-6">
+            <div class="input-group-text d-sm-none">Last name</div>
+            <input type="text" name="firstName" id="firstName2" class="form-control d-none d-sm-block mb-1" />
+            <input type="text" name="lastName" id="lastName" class="form-control" />
+          </div>
+        </div>
+      </div>
+      <div class="row g-2">
+        <div class="col-sm-8">
+          <div class="input-group">
+            <div class="input-group-text">@</div>
+            <div class="form-floating">
+              <input type="email" name="email" id="email" placeholder="Email" class="form-control d-block" />
+              <label for="email">Email</label>
+            </div>
+          </div>
+          <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+        </div>
+        <div class="col">
+          <div class="form-floating has-validation">
+            <input type="password" name="password" id="password" placeholder="Password" required class="form-control" />
+            <label for="password" class="form-label">Password</label>
+            <div class="invalid-feedback">Masukkan Password yang benar</div>
+          </div>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="file" class="form-label">File:</label>
+        <input type="file" name="file" id="file" class="form-control form-control-lg" />
+      </div>
+      <div class="mb-3">
+        <label for="kelas" class="form-label">Pilih Kelas:</label>
+        <select class="form-select form-select-lg" aria-label="Default select example">
+          <option selected>Pilih Kelas</option>
+          <option value="10">X</option>
+          <option value="11">XI</option>
+          <option value="12">XII</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Hobi:</label>
+        <div class="form-check">
+          <input type="checkbox" name="belajar" id="belajar" class="form-check-input" />
+          <label for="belajar" class="form-check-label">Belajar</label>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" name="membaca" id="membaca" class="form-check-input" />
+          <label for="membaca" class="form-check-label">Membaca</label>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" name="menulis" id="menulis" class="form-check-input" />
+          <label for="menulis" class="form-check-label">Menulis</label>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Jurusan:</label>
+        <div class="form-check">
+          <input type="radio" name="jurusan" id="tkj" class="form-check-input" />
+          <label for="tkj" class="form-check-label">TKJ</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" name="jurusan" id="rpl" class="form-check-input" />
+          <label for="rpl" class="form-check-label">RPL</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" name="jurusan" id="akl" class="form-check-input" />
+          <label for="akl" class="form-check-label">AKL</label>
+        </div>
+        <div class="input-group">
+          <div class="input-group-text">
+            <input type="radio" name="jurusan" id="lainnya" />
+            <label for="lainnya" class="ms-2">Lainnya</label>
+          </div>
+          <input type="text" name="lainnya" id="jurusan_lainnya" class="form-control" />
+        </div>
+      </div>
+      <div class="mb-3">
+        <label>Sudah Lulus?</label>
+        <div class="form-check form-switch">
+          <input type="checkbox" name="lulus" id="lulus" class="form-check-input" />
+          <label for="lulus" class="form-check-label">Yes</label>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="usia" class="form-label">Usia:</label>
+        <input type="range" name="usia" id="usia" class="form-range" min="10" max="20" value="10" />
+        <output id="output"></output>
+      </div>
+      <button type="submit" class="btn text-bg-success">Submit</button>
+      <button type="reset" class="btn text-bg-danger">Reset</button>
+    </form>
+
+    <script>
+      const usia = document.getElementById("usia");
+      const output = document.getElementById("output");
+
+      output.textContent = usia.value;
+
+      usia.addEventListener("input", function () {
+        output.textContent = this.value;
+      });
+        // Example starter JavaScript for disabling form submissions if there are invalid fields
+        (() => {
+          "use strict";
+
+          // Fetch all the forms we want to apply custom Bootstrap validation styles to
+          const forms = document.querySelectorAll(".needs-validation");
+
+          // Loop over them and prevent submission
+          Array.from(forms).forEach((form) => {
+            form.addEventListener(
+              "submit",
+              (event) => {
+                if (!form.checkValidity()) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                }
+
+                form.classList.add("was-validated");
+              },
+              false
+            );
+          });
+        }
+      )();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+  </body>
+</html>
